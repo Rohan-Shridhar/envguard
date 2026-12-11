@@ -161,7 +161,15 @@ Launch a local dashboard to visualize your environment health in real-time.
 npx envguard dev-ui
 ```
 
-Starts a server at `http://localhost:3000` with:
+Starts a server at `http://localhost:3000` by default. Choose a different port with `--port` or the `PORT` environment variable (`--port` takes precedence):
+
+```bash
+npx envguard dev-ui --port 4000
+# or
+PORT=4000 npx envguard dev-ui
+```
+
+Ports must be whole numbers from 1 to 65535. The dashboard includes:
 - **Real-time Polling**: Updates automatically as you edit files.
 - **Type Mismatches**: Flagged conflicts between your values and an optional `env.schema.js`.
 - **Status Badges**: Clear `✓`, `⚠`, and `✗` indicators for every variable.

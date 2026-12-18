@@ -1,6 +1,6 @@
 {
   "name": "@rohansm14/envguard",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "type": "module",
   "description": "A zero-boilerplate env validator",
   "main": "index.js",
@@ -27,6 +27,6 @@
   },
   "homepage": "https://github.com/Rohan-Shridhar/envguard#readme",
   "dependencies": {
-    "@rohansm14/envguard": "^1.2.3"
+    "@rohansm14/envguard": "^1.6.0"
   }
 }

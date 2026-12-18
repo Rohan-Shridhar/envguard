@@ -7,8 +7,13 @@ import { coerce, inferType, validateValue } from "./types.js";
 
 /**
  * Validates environment variables against a schema
- * Returns { result, errors } where result is the validated values
- * and errors is an array of error messages
+ * Collects every error instead of throwing on the first one
+ * @param {Object<string, Object>} schema - Schema rules keyed by variable name
+ * @param {Object<string, string>} envVars - Raw values keyed by variable name
+ * @param {Object} [options={}] - Validation options
+ * @param {boolean} [options.strict=false] - Reserved for strict-mode validation
+ * @param {boolean} [options.inferOnly=false] - Infer types instead of using rule.type
+ * @returns {{result: Object<string, string|number|boolean>, errors: string[]}} Validated values and error messages
  */
 export function validateSchema(schema, envVars, options = {}) {
   const { strict = false, inferOnly = false } = options;
@@ -69,7 +74,11 @@ export function validateSchema(schema, envVars, options = {}) {
 
 /**
  * Validates environment variables with strict mode for inference
- * Used by inferEnv() when strict=true
+ * Used by inferEnv() when strict=true; flags ambiguous booleans and
+ * numeric strings containing non-numeric characters
+ * @param {Object<string, Object>} schema - Schema rules keyed by variable name
+ * @param {Object<string, string>} envVars - Raw values keyed by variable name
+ * @returns {string[]} Error messages, empty when every value is unambiguous
  */
 export function validateInferenceStrict(schema, envVars) {
   const errors = [];

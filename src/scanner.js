@@ -27,8 +27,72 @@ async function getFiles(
 }
 
 /**
+ * Splits a destructuring pattern on commas that sit at the top level.
+ * Commas inside nested objects/arrays/calls or inside strings do not split,
+ * so patterns like `{ A = fn(1, 2), B }` stay intact.
+ * @param {string} pattern - Text between the destructuring braces
+ * @returns {string[]} Individual property snippets
+ */
+function splitProperties(pattern) {
+  const parts = [];
+  let current = "";
+  let depth = 0;
+  let quote = null;
+
+  for (let i = 0; i < pattern.length; i++) {
+    const char = pattern[i];
+
+    if (quote) {
+      current += char;
+      if (char === "\\") {
+        current += pattern[i + 1] ?? "";
+        i++;
+      } else if (char === quote) {
+        quote = null;
+      }
+      continue;
+    }
+
+    if (char === '"' || char === "'" || char === "`") {
+      quote = char;
+      current += char;
+      continue;
+    }
+
+    if (char === "{" || char === "[" || char === "(") depth++;
+    if (char === "}" || char === "]" || char === ")") depth--;
+
+    if (char === "," && depth === 0) {
+      parts.push(current);
+      current = "";
+      continue;
+    }
+
+    current += char;
+  }
+
+  if (current.trim()) parts.push(current);
+  return parts;
+}
+
+/**
+ * Extracts the bound env variable name from a single destructuring property.
+ * Handles aliases (`B: local`), defaults (`B = 1`) and both together.
+ * @param {string} property - One property snippet
+ * @returns {string|null} The variable name, or null when it is not a plain binding
+ */
+function propertyName(property) {
+  const stripped = property.trim().replace(/^\.\.\./, "");
+  if (!stripped || property.trim().startsWith("...")) return null;
+
+  const name = stripped.split(/[:=]/)[0].trim();
+  return /^[a-zA-Z_$][\w$]*$/.test(name) ? name : null;
+}
+
+/**
  * Extracts environment variable names from code using regex patterns
- * Handles: process.env.VAR, process.env['VAR'], destructuring
+ * Handles: process.env.VAR, process.env['VAR'], destructuring across one or
+ * more lines (including aliases, defaults and TS type annotations)
  */
 function extractVarsFromContent(content) {
   const usedVars = new Set();
@@ -49,16 +113,14 @@ function extractVarsFromContent(content) {
     if (match[1]) usedVars.add(match[1]);
   }
 
-  // Match: const { VAR1, VAR2: alias } = process.env
-  const destructureRegex = /(?:const|let|var)\s+\{\s*([^}]+)\s*\}\s*=\s*process\.env/g;
+  // Match: const { VAR1, VAR2: alias } = process.env, over one or many lines.
+  // The optional group allows a TS annotation such as `: NodeJS.ProcessEnv`.
+  const destructureRegex =
+    /(?:const|let|var)\s+\{([^}]*)\}\s*(?::[^=\n]*)?=\s*process\.env/g;
   while ((match = destructureRegex.exec(clean)) !== null) {
-    const properties = match[1].split(",");
-    for (let prop of properties) {
-      prop = prop.trim();
-      if (prop && !prop.startsWith("...")) {
-        const name = prop.split(":")[0].trim();
-        usedVars.add(name);
-      }
+    for (const property of splitProperties(match[1])) {
+      const name = propertyName(property);
+      if (name) usedVars.add(name);
     }
   }
 

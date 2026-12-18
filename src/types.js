@@ -4,6 +4,9 @@
 
 /**
  * Checks if a string represents a boolean value
+ * Accepts "true", "false", "1" and "0" (case sensitive)
+ * @param {string} value - Raw value to inspect
+ * @returns {boolean} True if the value is a supported boolean literal
  */
 export function isBoolean(value) {
   return value === "true" || value === "false" || value === "1" || value === "0";
@@ -11,6 +14,9 @@ export function isBoolean(value) {
 
 /**
  * Checks if a string represents a numeric value
+ * Empty strings are treated as non-numeric
+ * @param {string} value - Raw value to inspect
+ * @returns {boolean} True if the value can be fully parsed as a number
  */
 export function isNumeric(value) {
   return value !== "" && !isNaN(Number(value)) && !isNaN(parseFloat(value));
@@ -38,7 +44,10 @@ export function coerce(value, type) {
 
 /**
  * Infers the native type of a string value
- * Returns the coerced value (string, number, or boolean)
+ * "true"/"false" become booleans, numeric strings become numbers, everything
+ * else is returned unchanged
+ * @param {string} value - Raw value to infer
+ * @returns {string|number|boolean} The inferred value
  */
 export function inferType(value) {
   if (value === "true") return true;

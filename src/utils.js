@@ -28,11 +28,16 @@ export function parseEnv(content) {
       key = key.substring(1, key.length - 1);
     }
 
-    // Handle optional quotes around values
-    if (
+    const isQuotedValue =
       (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
+      (value.startsWith("'") && value.endsWith("'"));
+
+    if (!isQuotedValue) {
+      value = stripInlineComment(value);
+    }
+
+    // Handle optional quotes around values
+    if (isQuotedValue) {
       value = value.substring(1, value.length - 1);
     }
 
@@ -42,5 +47,19 @@ export function parseEnv(content) {
   }
 
   return env;
+}
+
+/**
+ * Removes an inline comment from an unquoted value.
+ */
+function stripInlineComment(value) {
+  const commentMatch = /(?:^|\s)#/.exec(value);
+
+  if (!commentMatch) {
+    return value;
+  }
+
+  const hashIndex = commentMatch.index + commentMatch[0].length - 1;
+  return value.substring(0, hashIndex).trimEnd();
 }
 

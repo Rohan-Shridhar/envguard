@@ -485,7 +485,7 @@ p code, li code, td code {
   gap: 0.85rem;
 }
 
-/* Right Column: 4,000+ Downloads Hero Stat + Terminal */
+/* Right Column: 3,500 Downloads Hero Stat + Terminal */
 .hero__right {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@rohansm14/envguard — Zero-Boilerplate Env Validator &amp; Analyzer</title>
+  <meta name="description" content="A zero-boilerplate environment variable validator, type inferrer, codebase scanner, and local dev dashboard for Node.js. 4,000+ all-time downloads. Zero dependencies. MIT licensed.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="@rohansm14/envguard — Zero-Boilerplate Env Validator">
+  <meta property="og:description" content="Validate, coerce, infer, and scan environment variables in Node.js. 4,000+ all-time npm downloads. Zero runtime dependencies.">
+  <meta property="og:url" content="https://www.npmjs.com/package/@rohansm14/envguard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="@rohansm14/envguard">
+  <meta name="twitter:description" content="Zero-boilerplate env validator, CLI scanner, and dev dashboard for Node.js. 4,000+ all-time downloads.">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+
+  <!-- Fonts: Heavy grotesque display + clean body + sharp mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== A. NAVIGATION ========== -->
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="nav__brand" href="#top" aria-label="envguard home">
+        <img class="nav__logo" src="./assets/logo.svg" alt="" width="34" height="34">
+        <span class="nav__wordmark">ENVGUARD</span>
+        <span class="nav__ver mono">v1.6.3</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <div class="nav__menu" id="navMenu">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#quickstart">Quick Start</a></li>
+          <li><a href="#api">API</a></li>
+          <li><a href="https://www.npmjs.com/package/@rohansm14/envguard?activeTab=readme" target="_blank" rel="noopener noreferrer">Docs ↗</a></li>
+          <li><a href="https://github.com/Rohan-Shridhar/envguard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a class="nav__npm" href="https://www.npmjs.com/package/@rohansm14/envguard" target="_blank" rel="noopener noreferrer">npm</a></li>
+        </ul>
+
+        <button class="theme-toggle mono" id="themeToggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle__label">DARK</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ========== B. HERO SECTION ========== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <!-- Left dominant column -->
+        <div class="hero__left">
+          <div class="hero__meta mono">
+            <span class="badge badge--dark">PKG @ROHANSM14/ENVGUARD</span>
+            <a class="badge badge--outline" href="https://www.npmjs.com/package/@rohansm14/envguard?activeTab=versions" target="_blank" rel="noopener noreferrer">v1.6.3</a>
+            <span class="badge badge--outline">MIT</span>
+            <span class="badge badge--outline">0 DEPS</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            ENV<wbr>GUARD
+          </h1>
+
+          <p class="hero__headline">
+            Stop letting missing env vars<br>
+            <mark class="mark-yellow">crash production at 3 AM.</mark>
+          </p>
+
+          <p class="hero__desc">
+            A zero-boilerplate environment variable validator and analysis tool for Node.js.
+            Validate and coerce schemas at startup, infer types with zero schema, scan your
+            codebase for dead or missing keys, and inspect everything in a local dev UI.
+          </p>
+
+          <!-- Prominent bordered install command -->
+          <div class="install-box">
+            <span class="install-box__label mono">INSTALL</span>
+            <div class="install-box__row">
+              <code class="install-box__cmd mono" id="heroInstallCmd">$ npm install @rohansm14/envguard</code>
+              <button class="copy-btn mono" type="button" data-copy="npm install @rohansm14/envguard" aria-label="Copy install command">
+                COPY
+              </button>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/Rohan-Shridhar/envguard" target="_blank" rel="noopener noreferrer">
+              View on GitHub ↗
+            </a>
+            <a class="btn btn--secondary" href="https://www.npmjs.com/package/@rohansm14/envguard?activeTab=readme" target="_blank" rel="noopener noreferrer">
+              Read Docs (npm) ↗
+            </a>
+            <a class="btn btn--ghost" href="#quickstart">
+              Quick Start ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- Right highlighted stats & terminal column -->
+        <aside class="hero__right" aria-label="Package highlights">
+          <!-- MOST HIGHLIGHTED DETAIL: 4,000+ ALL-TIME DOWNLOADS -->
+          <div class="stat-hero">
+            <div class="stat-hero__eyebrow mono">★ MOST HIGHLIGHTED STAT ★</div>
+            <div class="stat-hero__number">4,000<span class="stat-hero__plus">+</span></div>
+            <div class="stat-hero__label">ALL-TIME NPM DOWNLOADS</div>
+            <div class="stat-hero__sub mono">
+              <a href="https://www.npmjs.com/package/@rohansm14/envguard?activeTab=versions" target="_blank" rel="noopener noreferrer">
+                @rohansm14/envguard · v1.6.3 ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Brutalist terminal readout -->
+          <div class="terminal-card">
+            <div class="terminal-card__bar mono">
+              <span>TERMINAL — envguard</span>
+              <span class="terminal-card__tag">EXIT 1</span>
+            </div>
+            <pre class="terminal-card__body mono"><code><span class="t-err">[envguard] Missing or invalid environment variables:</span>
+<span class="t-warn">  - DATABASE_URL: required variable is missing</span>
+<span class="t-warn">  - JWT_SECRET: expected minLength 32 (got 12)</span>
+<span class="t-warn">  - PORT: cannot coerce "abc" to number</span>
+
+<span class="t-dim">Fix these before starting the server.</span></code></pre>
+          </div>
+        </aside>
+      </div>
+
+      <!-- High-contrast structural ticker -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track mono">
+          <span>4,000+ DOWNLOADS</span><span>■</span>
+          <span>ZERO RUNTIME DEPENDENCIES</span><span>■</span>
+          <span>ESM NATIVE</span><span>■</span>
+          <span>CLI SCANNER</span><span>■</span>
+          <span>LOCAL DEV-UI</span><span>■</span>
+          <span>MIT LICENSE</span><span>■</span>
+          <span>4,000+ DOWNLOADS</span><span>■</span>
+          <span>ZERO RUNTIME DEPENDENCIES</span><span>■</span>
+          <span>ESM NATIVE</span><span>■</span>
+          <span>CLI SCANNER</span><span>■</span>
+          <span>LOCAL DEV-UI</span><span>■</span>
+          <span>MIT LICENSE</span><span>■</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== C. PROBLEM & SOLUTION ========== -->
+    <section class="section problem" id="problem" aria-labelledby="problem-title">
+      <div class="section__head">
+        <span class="section__num mono">01</span>
+        <div>
+          <span class="section__kicker mono">WHY THIS EXISTS</span>
+          <h2 class="section__title" id="problem-title">Problem &amp; Solution</h2>
+        </div>
+      </div>
+
+      <div class="ps-grid">
+        <article class="ps-card ps-card--problem">
+          <div class="ps-card__tag mono">THE PROBLEM</div>
+          <h3>Runtime surprises disguised as strings.</h3>
+          <p>
+            Every Node.js app reads from <code>process.env</code>, where every value is a raw string
+            or silently <code>undefined</code>. A missing <code>DATABASE_URL</code>, a typoed
+            <code>JWT_SECRET</code>, or <code>PORT="3000"</code> fails deep inside a request
+            handler — one painful restart at a time.
+          </p>
+          <p>
+            Meanwhile, stale keys pile up inside <code>.env</code> long after the code that read
+            them was deleted, and new <code>process.env.KEY</code> calls slip into production
+            without ever making it into your env file.
+          </p>
+          <ul class="ps-list mono">
+            <li>✗ Fails late, one error at a time</li>
+            <li>✗ Silent <code>undefined</code> leaks through</li>
+            <li>✗ <code>.env</code> drifts away from source code</li>
+          </ul>
+        </article>
+
+        <article class="ps-card ps-card--solution">
+          <div class="ps-card__tag mono">THE SOLUTION</div>
+          <h3>Validate at boot. Scan the repo. Fix once.</h3>
+          <p>
+            <code>envguard</code> validates and coerces your schema before your server binds to a
+            port, reporting <strong>every</strong> missing or invalid variable in a single combined
+            error. Don't want a schema? Call <code>inferEnv()</code> to detect native strings,
+            numbers, and booleans automatically.
+          </p>
+          <p>
+            Run <code>npx envguard</code> to cross-check your <code>.env</code> against actual
+            codebase usage — dot notation, bracket notation, destructuring, and optional chaining —
+            or boot <code>npx envguard dev-ui</code> to watch env health live.
+          </p>
+          <ul class="ps-list mono">
+            <li>✓ One combined startup error report</li>
+            <li>✓ Proxy-guarded <code>strict: true</code> access</li>
+            <li>✓ Zero dependencies, pure Node.js logic</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== D. FEATURES ========== -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="section__head">
+        <span class="section__num mono">02</span>
+        <div>
+          <span class="section__kicker mono">CAPABILITIES</span>
+          <h2 class="section__title" id="features-title">What It Actually Does</h2>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="feat-card feat-card--yellow feat-card--wide">
+          <div class="feat-card__top">
+            <span class="feat-card__num mono">01</span>
+            <span class="feat-card__tag mono">guard()</span>
+          </div>
+          <h3>Schema Validation &amp; Type Coercion</h3>
+          <p>
+            Define expected types (<code>'string'</code>, <code>'number'</code>, <code>'boolean'</code>),
+            <code>required</code> flags, <code>default</code> fallbacks, and <code>minLength</code>
+            constraints. Values are coerced at startup and collected into one combined error before
+            your app starts listening.
+          </p>
+          <div class="feat-card__meta mono">src/guard.js · Unified validation pipeline</div>
+        </article>
+
+        <article class="feat-card feat-card--white">
+          <div class="feat-card__top">
+            <span class="feat-card__num mono">02</span>
+            <span class="feat-card__tag mono">PROXY</span>
+          </div>
+          <h3>Strict Access &amp; <code>env.has()</code></h3>
+          <p>
+            Enable <code>{ strict: true }</code> to throw immediately when code reads any key
+            not declared in your schema. Use <code>env.has('KEY')</code> to safely check presence
+            before accessing optional variables.
+          </p>
+          <div class="feat-card__meta mono">Throws on undeclared or missing keys</div>
+        </article>
+
+        <article class="feat-card feat-card--cobalt">
+          <div class="feat-card__top">
+            <span class="feat-card__num mono">03</span>
+            <span class="feat-card__tag mono">inferEnv()</span>
+          </div>
+          <h3>Zero-Schema Type Inference</h3>
+          <p>
+            Skip maintaining a schema when you want speed of setup. Automatically coerces
+            <code>"3000"</code> → <code>3000</code> and <code>"true"</code> → <code>true</code>.
+            Supports <code>strict: true</code>, per-key rules, and passing a custom env object.
+          </p>
+          <div class="feat-card__meta mono">Rejects "TRUE" &amp; "12abc" in strict mode</div>
+        </article>
+
+        <article class="feat-card feat-card--white">
+          <div class="feat-card__top">
+            <span class="feat-card__num mono">04</span>
+            <span class="feat-card__tag mono">CLI</span>
+          </div>
+          <h3>Deep Codebase Scanning</h3>
+          <p>
+            Detects dot notation (<code>process.env.VAR</code>), bracket notation
+            (<code>process.env['VAR']</code>), destructuring
+            (<code>const { VAR } = process.env</code>), and optional chaining
+            (<code>process.env?.VAR</code>).
+          </p>
+          <div class="feat-card__meta mono">Flags unused, missing &amp; empty/invalid keys</div>
+        </article>
+
+        <article class="feat-card feat-card--orange">
+          <div class="feat-card__top">
+            <span class="feat-card__num mono">05</span>
+            <span class="feat-card__tag mono">DEV-UI</span>
+          </div>
+          <h3>Local Dev Dashboard</h3>
+          <p>
+            Run <code>npx envguard dev-ui</code> to inspect environment health at
+            <code>http://localhost:3000</code> (or custom <code>--port</code> / <code>PORT</code>)
+            with real-time polling, schema mismatch warnings, and <code>✓ / ⚠ / ✗</code> badges.
+          </p>
+          <div class="feat-card__meta mono">Ports 1–65535 · Optional env.schema.js</div>
+        </article>
+
+        <article class="feat-card feat-card--dark feat-card--wide">
+          <div class="feat-card__top">
+            <span class="feat-card__num mono">06</span>
+            <span class="feat-card__tag mono">ZERO DEPS</span>
+          </div>
+          <h3>One Combined Error &amp; Zero Dependencies</h3>
+          <p>
+            Built entirely on native Node.js logic with zero external runtime dependencies.
+            Robust parsing handles comments, quotes, and optional chaining, while startup errors
+            are batched so you fix every problem in a single pass.
+          </p>
+          <div class="feat-card__meta mono">ESM · package.json has no dependencies block</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== E. HOW IT WORKS ========== -->
+    <section class="section workflow" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="section__head">
+        <span class="section__num mono">03</span>
+        <div>
+          <span class="section__kicker mono">WORKFLOW</span>
+          <h2 class="section__title" id="workflow-title">How It Works</h2>
+        </div>
+      </div>
+
+      <div class="flow-diagram" role="list" aria-label="envguard workflow steps">
+        <div class="flow-step" role="listitem">
+          <div class="flow-step__num mono">STEP 01</div>
+          <h3 class="flow-step__title">READ ENV</h3>
+          <p>Reads from <code>process.env</code> by default, a custom env object in <code>inferEnv()</code>, or your project's <code>.env</code> file during CLI scans.</p>
+          <code class="flow-step__code mono">.env / process.env</code>
+        </div>
+
+        <div class="flow-arrow mono" aria-hidden="true">→</div>
+
+        <div class="flow-step flow-step--yellow" role="listitem">
+          <div class="flow-step__num mono">STEP 02</div>
+          <h3 class="flow-step__title">VALIDATE &amp; COERCE</h3>
+          <p>Runs the unified validation pipeline (<code>validateSchema</code>) to enforce <code>type</code>, <code>required</code>, <code>default</code>, and <code>minLength</code> — or auto-infers native types.</p>
+          <code class="flow-step__code mono">guard() / inferEnv()</code>
+        </div>
+
+        <div class="flow-arrow mono" aria-hidden="true">→</div>
+
+        <div class="flow-step flow-step--cobalt" role="listitem">
+          <div class="flow-step__num mono">STEP 03</div>
+          <h3 class="flow-step__title">FAIL FAST OR PROXY</h3>
+          <p>If any rules fail, throws one combined error listing all issues. On success, <code>guard()</code> returns a <code>Proxy</code> enforcing strict key access and exposing <code>env.has()</code>.</p>
+          <code class="flow-step__code mono">new Proxy(result)</code>
+        </div>
+
+        <div class="flow-arrow mono" aria-hidden="true">→</div>
+
+        <div class="flow-step flow-step--dark" role="listitem">
+          <div class="flow-step__num mono">STEP 04</div>
+          <h3 class="flow-step__title">SCAN &amp; MONITOR</h3>
+          <p>CLI statically scans source files for <code>process.env</code> usage vs. <code>.env</code> definitions. <code>dev-ui</code> serves those diagnostics over a local HTTP server.</p>
+          <code class="flow-step__code mono">npx envguard [dev-ui]</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== F. QUICK START ========== -->
+    <section class="section quickstart" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="section__head">
+        <span class="section__num mono">04</span>
+        <div>
+          <span class="section__kicker mono">GET STARTED</span>
+          <h2 class="section__title" id="quickstart-title">Quick Start</h2>
+        </div>
+      </div>
+
+      <div class="qs-grid">
+        <!-- 1. Install -->
+        <div class="code-panel code-panel--full">
+          <div class="code-panel__head mono">
+            <span>01 // INSTALL PACKAGE</span>
+            <button class="copy-btn mono" type="button" data-copy="npm install @rohansm14/envguard" aria-label="Copy install command">COPY</button>
+          </div>
+          <pre class="code-block mono"><code><span class="c-prompt">$</span> npm install @rohansm14/envguard</code></pre>
+        </div>
+
+        <!-- 2. Validate & Coerce -->
+        <div class="code-panel">
+          <div class="code-panel__head mono">
+            <span>02 // VALIDATE &amp; COERCE — guard()</span>
+            <button class="copy-btn mono" type="button" data-copy-target="codeGuard" aria-label="Copy guard example">COPY</button>
+          </div>
+          <pre class="code-block mono" id="codeGuard"><code><span class="c-kw">import</span> <span class="c-str">'dotenv/config'</span>
+<span class="c-kw">import</span> { guard } <span class="c-kw">from</span> <span class="c-str">'@rohansm14/envguard'</span>
+
+<span class="c-kw">const</span> env = <span class="c-fn">guard</span>(
+  {
+    <span class="c-key">PORT</span>:         { <span class="c-key">type</span>: <span class="c-str">'number'</span>, <span class="c-key">default</span>: <span class="c-num">3000</span> },
+    <span class="c-key">DATABASE_URL</span>: { <span class="c-key">type</span>: <span class="c-str">'string'</span>, <span class="c-key">required</span>: <span class="c-kw">true</span> },
+    <span class="c-key">JWT_SECRET</span>:   { <span class="c-key">type</span>: <span class="c-str">'string'</span>, <span class="c-key">required</span>: <span class="c-kw">true</span>, <span class="c-key">minLength</span>: <span class="c-num">32</span> },
+    <span class="c-key">FEATURE_FLAG</span>: { <span class="c-key">type</span>: <span class="c-str">'string'</span> }
+  },
+  { <span class="c-key">strict</span>: <span class="c-kw">true</span> }
+)
+
+<span class="c-kw">if</span> (env.<span class="c-fn">has</span>(<span class="c-str">'FEATURE_FLAG'</span>)) {
+  <span class="c-fn">startFeature</span>(env.FEATURE_FLAG)
+}
+
+app.<span class="c-fn">listen</span>(env.PORT)</code></pre>
+        </div>
+
+        <!-- 3. Infer Types -->
+        <div class="code-panel">
+          <div class="code-panel__head mono">
+            <span>03 // ZERO-SCHEMA — inferEnv()</span>
+            <button class="copy-btn mono" type="button" data-copy-target="codeInfer" aria-label="Copy inferEnv example">COPY</button>
+          </div>
+          <pre class="code-block mono" id="codeInfer"><code><span class="c-kw">import</span> { inferEnv } <span class="c-kw">from</span> <span class="c-str">'@rohansm14/envguard'</span>
+
+<span class="c-kw">const</span> customEnv = {
+  <span class="c-key">PORT</span>: <span class="c-str">'3000'</span>,
+  <span class="c-key">DEBUG</span>: <span class="c-str">'true'</span>,
+  <span class="c-key">API_KEY</span>: <span class="c-str">'abc123'</span>
+}
+
+<span class="c-kw">const</span> env = <span class="c-fn">inferEnv</span>(
+  {
+    <span class="c-key">strict</span>: <span class="c-kw">true</span>,
+    <span class="c-key">PORT</span>: { <span class="c-key">required</span>: <span class="c-kw">true</span> },
+    <span class="c-key">DEBUG</span>: {},
+    <span class="c-key">API_KEY</span>: { <span class="c-key">minLength</span>: <span class="c-num">6</span> }
+  },
+  customEnv
+)
+
+console.<span class="c-fn">log</span>(env)</code></pre>
+        </div>
+
+        <!-- 4. Expected output -->
+        <div class="code-panel code-panel--output">
+          <div class="code-panel__head mono">
+            <span>04 // EXPECTED OUTPUT</span>
+            <span class="code-badge mono">STDOUT</span>
+          </div>
+          <pre class="code-block mono"><code>{
+  <span class="c-key">PORT</span>: <span class="c-num">3000</span>,      <span class="c-cmt">// number</span>
+  <span class="c-key">DEBUG</span>: <span class="c-kw">true</span>,     <span class="c-cmt">// boolean</span>
+  <span class="c-key">API_KEY</span>: <span class="c-str">'abc123'</span> <span class="c-cmt">// string</span>
+}</code></pre>
+        </div>
+
+        <!-- 5. CLI & Dev UI -->
+        <div class="code-panel">
+          <div class="code-panel__head mono">
+            <span>05 // CLI SCAN &amp; DEV DASHBOARD</span>
+            <button class="copy-btn mono" type="button" data-copy-target="codeCli" aria-label="Copy CLI commands">COPY</button>
+          </div>
+          <pre class="code-block mono" id="codeCli"><code><span class="c-cmt"># Scan .env vs codebase usage</span>
+<span class="c-prompt">$</span> npx envguard
+
+<span class="c-cmt"># Launch local dashboard (default port 3000)</span>
+<span class="c-prompt">$</span> npx envguard dev-ui
+
+<span class="c-cmt"># Custom port via flag or env var</span>
+<span class="c-prompt">$</span> npx envguard dev-ui --port 4000
+<span class="c-prompt">$</span> PORT=4000 npx envguard dev-ui</code></pre>
+        </div>
+      </div>
+
+      <div class="callout-strip">
+        <span class="callout-strip__badge mono">NOTE</span>
+        <p>
+          Always launch the dashboard with <code>npx envguard dev-ui</code> from your project root
+          (with a <code>.env</code> file present). Do not open <code>src/dashboard/index.html</code>
+          directly in a browser — it requires the local server to receive scanner data.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== G. API OVERVIEW ========== -->
+    <section class="section api" id="api" aria-labelledby="api-title">
+      <div class="section__head">
+        <span class="section__num mono">05</span>
+        <div>
+          <span class="section__kicker mono">REFERENCE</span>
+          <h2 class="section__title" id="api-title">API Overview</h2>
+        </div>
+      </div>
+
+      <h3 class="subhead mono">PUBLIC EXPORTS — <code>src/index.js</code></h3>
+      <div class="table-wrap">
+        <table class="brutal-table">
+          <thead>
+            <tr>
+              <th>Export</th>
+              <th>Signature</th>
+              <th>Returns</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>guard</strong></td>
+              <td class="mono">guard(schema, options = {})</td>
+              <td class="mono">Proxy</td>
+              <td>Validates &amp; coerces <code>process.env</code> against <code>schema</code>. Throws one combined error on failure. Supports <code>options.strict</code> and <code>env.has(key)</code>.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>inferEnv</strong></td>
+              <td class="mono">inferEnv(config = {}, env = process.env)</td>
+              <td class="mono">Object</td>
+              <td>Infers native string, number, and boolean types without a full schema. Supports top-level <code>strict: true</code>, per-key rules, and a custom <code>env</code> object.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>analyzeEnv</strong></td>
+              <td class="mono">analyzeEnv({ envPath, rootDir })</td>
+              <td class="mono">Promise</td>
+              <td>Scans source files in <code>rootDir</code> against <code>envPath</code> (CLI default: <code>.env</code>, <code>.</code>) to report unused, missing, and invalid variables.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>startDevServer</strong></td>
+              <td class="mono">startDevServer(port)</td>
+              <td class="mono">Promise</td>
+              <td>Starts the local HTTP dashboard server on the specified port (1–65535). Powers <code>npx envguard dev-ui</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead mono">SCHEMA &amp; RULE OPTIONS</h3>
+      <div class="table-wrap">
+        <table class="brutal-table">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Type</th>
+              <th>Applies To</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>type</strong></td>
+              <td class="mono">'string' | 'number' | 'boolean'</td>
+              <td class="mono">guard()</td>
+              <td>Expected type. Values are coerced to the specified type.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>required</strong></td>
+              <td class="mono">boolean</td>
+              <td class="mono">guard(), inferEnv()</td>
+              <td>Throws if the variable is not set.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>default</strong></td>
+              <td class="mono">any</td>
+              <td class="mono">guard(), inferEnv()</td>
+              <td>Fallback value if the variable is not set.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>minLength</strong></td>
+              <td class="mono">number</td>
+              <td class="mono">guard(), inferEnv()</td>
+              <td>Minimum character length for string values.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>strict</strong></td>
+              <td class="mono">boolean</td>
+              <td class="mono">guard() opts / inferEnv() config</td>
+              <td>In <code>guard()</code>, throws on accessing undeclared keys. In <code>inferEnv()</code>, rejects ambiguous booleans like <code>"TRUE"</code> and malformed numbers like <code>"12abc"</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead mono">CLI COMMANDS — <code>bin/envguard.js</code></h3>
+      <div class="table-wrap">
+        <table class="brutal-table">
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>npx envguard</strong></td>
+              <td>Scans the current project and reports unused, missing, and invalid <code>.env</code> discrepancies.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>npx envguard dev-ui</strong></td>
+              <td>Starts the local dev dashboard on port <code>3000</code> by default.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>npx envguard dev-ui --port &lt;n&gt;</strong></td>
+              <td>Starts the dashboard on port <code>1–65535</code>. Takes precedence over the <code>PORT</code> env var.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>npx envguard --help</strong> / <strong>-h</strong></td>
+              <td>Prints CLI usage instructions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== H. COMPATIBILITY & TECHNICAL INFO ========== -->
+    <section class="section specs" id="specs" aria-labelledby="specs-title">
+      <div class="section__head">
+        <span class="section__num mono">06</span>
+        <div>
+          <span class="section__kicker mono">SPECIFICATIONS</span>
+          <h2 class="section__title" id="specs-title">Compatibility &amp; Tech Info</h2>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-cell spec-cell--highlight">
+          <span class="spec-cell__label mono">ALL-TIME DOWNLOADS</span>
+          <span class="spec-cell__val">4,000+</span>
+          <span class="spec-cell__note mono">npm registry · @rohansm14/envguard</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label mono">CURRENT VERSION</span>
+          <span class="spec-cell__val mono">1.6.3</span>
+          <span class="spec-cell__note mono"><a href="https://www.npmjs.com/package/@rohansm14/envguard?activeTab=versions" target="_blank" rel="noopener noreferrer">View versions ↗</a></span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label mono">MODULE FORMAT</span>
+          <span class="spec-cell__val mono">ESM</span>
+          <span class="spec-cell__note mono">"type": "module" in package.json</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label mono">DEPENDENCIES</span>
+          <span class="spec-cell__val mono">0</span>
+          <span class="spec-cell__note mono">Zero runtime dependencies</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label mono">LICENSE</span>
+          <span class="spec-cell__val mono">MIT</span>
+          <span class="spec-cell__note mono">Open source · Rohan Mirjankar</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label mono">NODE.JS TEST RUNNER</span>
+          <span class="spec-cell__val mono">node --test</span>
+          <span class="spec-cell__note mono">Uses built-in test runner</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label mono">LANGUAGE / TYPES</span>
+          <span class="spec-cell__val mono">JavaScript (JSDoc)</span>
+          <span class="spec-cell__note mono">No bundled .d.ts declared</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label mono">CLI BINARY</span>
+          <span class="spec-cell__val mono">envguard</span>
+          <span class="spec-cell__note mono">bin/envguard.js</span>
+        </div>
+      </div>
+
+      <p class="specs__note mono">
+        Note: Exact Node.js minimum engine range (<code>engines</code> field) and published tarball size are not specified in <code>package.json</code>.
+      </p>
+    </section>
+
+    <!-- ========== I. GITHUB / OPEN SOURCE ========== -->
+    <section class="section oss" id="opensource" aria-labelledby="oss-title">
+      <div class="oss__box">
+        <div class="oss__left">
+          <span class="badge badge--yellow mono">OPEN SOURCE · MIT</span>
+          <h2 class="oss__title" id="oss-title">Read the code.<br>Break things.<br>Send a PR.</h2>
+          <p class="oss__desc">
+            <code>@rohansm14/envguard</code> is built in the open by
+            <a href="https://github.com/Rohan-Shridhar" target="_blank" rel="noopener noreferrer">Rohan Mirjankar (@Rohan-Shridhar)</a>.
+            Zero runtime dependencies means you can read the entire source in a single sitting.
+            Found a parsing edge case or want to improve the dev dashboard? Open an issue or check the contributing guide.
+          </p>
+        </div>
+
+        <div class="oss__links">
+          <a class="oss-link" href="https://github.com/Rohan-Shridhar/envguard" target="_blank" rel="noopener noreferrer">
+            <span class="oss-link__num mono">01</span>
+            <span class="oss-link__text">GitHub Repository</span>
+            <span class="oss-link__arrow mono">↗</span>
+          </a>
+          <a class="oss-link" href="https://github.com/Rohan-Shridhar/envguard/issues/new" target="_blank" rel="noopener noreferrer">
+            <span class="oss-link__num mono">02</span>
+            <span class="oss-link__text">Report an Issue</span>
+            <span class="oss-link__arrow mono">↗</span>
+          </a>
+          <a class="oss-link" href="https://github.com/Rohan-Shridhar/envguard/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+            <span class="oss-link__num mono">03</span>
+            <span class="oss-link__text">Contributing Guide</span>
+            <span class="oss-link__arrow mono">↗</span>
+          </a>
+          <a class="oss-link" href="https://www.npmjs.com/package/@rohansm14/envguard?activeTab=versions" target="_blank" rel="noopener noreferrer">
+            <span class="oss-link__num mono">04</span>
+            <span class="oss-link__text">Published Versions</span>
+            <span class="oss-link__arrow mono">↗</span>
+          </a>
+          <a class="oss-link" href="https://github.com/Rohan-Shridhar/envguard/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+            <span class="oss-link__num mono">05</span>
+            <span class="oss-link__text">MIT License</span>
+            <span class="oss-link__arrow mono">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== J. FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="./assets/logo.svg" alt="" width="32" height="32">
+        <span class="footer__name">@rohansm14/envguard</span>
+      </div>
+
+      <nav class="footer__nav mono" aria-label="Footer navigation">
+        <a href="https://www.npmjs.com/package/@rohansm14/envguard?activeTab=readme" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a href="https://www.npmjs.com/package/@rohansm14/envguard" target="_blank" rel="noopener noreferrer">npm</a>
+        <a href="https://www.npmjs.com/package/@rohansm14/envguard?activeTab=versions" target="_blank" rel="noopener noreferrer">Versions</a>
+        <a href="https://github.com/Rohan-Shridhar/envguard" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Rohan-Shridhar/envguard/issues/new" target="_blank" rel="noopener noreferrer">New Issue</a>
+        <a href="https://github.com/Rohan-Shridhar" target="_blank" rel="noopener noreferrer">@Rohan-Shridhar</a>
+      </nav>
+    </div>
+
+    <div class="footer__bottom mono">
+      <span>MIT License · Built by Rohan Mirjankar</span>
+      <span>4,000+ all-time downloads · v1.6.3</span>
+    </div>
+  </footer>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>

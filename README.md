@@ -1,9 +1,17 @@
-# envguard
-
-[![npm version](https://img.shields.io/npm/v/@rohansm14/envguard)](https://www.npmjs.com/package/@rohansm14/envguard)
-<img src="https://img.shields.io/npm/d18m/@rohansm14/envguard" />
-
+<div align="center">
+<img  src="public/logo.png" width="153">
+<h1> envguard <h1>
+<h5>
 A zero-boilerplate environment variable validator and analysis tool for Node.js.
+</h5>
+<p>
+  <img src="https://img.shields.io/npm/v/@rohansm14/envguard">
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg">
+  <img src="https://img.shields.io/npm/d18m/@rohansm14/envguard">
+</p>
+</div>
+
+
 
 🛡️ **Validate**: Coerce types and enforce schemas at startup.  
 🔍 **Analyze**: Detect unused or missing variables in your codebase.  

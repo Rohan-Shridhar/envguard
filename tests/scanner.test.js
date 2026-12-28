@@ -3,7 +3,7 @@ import assert from "node:assert";
 import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
-import { compareEnvVars, scanUsedVars } from "../src/index.js";
+import { compareEnvVars, scanUsedVars } from "../src/scanner.js";
 
 describe("compareEnvVars", () => {
   it("identifies unused and missing variables", () => {
@@ -22,6 +22,27 @@ describe("compareEnvVars", () => {
     
     const { unused, missing } = compareEnvVars(envVars, usedVars);
     
+    assert.deepStrictEqual(unused, []);
+    assert.deepStrictEqual(missing, []);
+  });
+
+  it("reports defined variables as unused when code uses none", () => {
+    const { unused, missing } = compareEnvVars({ PORT: "3000" }, new Set());
+
+    assert.deepStrictEqual(unused, ["PORT"]);
+    assert.deepStrictEqual(missing, []);
+  });
+
+  it("reports used variables as missing when none are defined", () => {
+    const { unused, missing } = compareEnvVars({}, new Set(["API_KEY"]));
+
+    assert.deepStrictEqual(unused, []);
+    assert.deepStrictEqual(missing, ["API_KEY"]);
+  });
+
+  it("returns empty arrays when both inputs are empty", () => {
+    const { unused, missing } = compareEnvVars({}, new Set());
+
     assert.deepStrictEqual(unused, []);
     assert.deepStrictEqual(missing, []);
   });

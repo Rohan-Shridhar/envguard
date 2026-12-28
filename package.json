@@ -1,6 +1,6 @@
 {
   "name": "@rohansm14/envguard",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "type": "module",
   "description": "A zero-boilerplate env validator",
   "main": "src/index.js",

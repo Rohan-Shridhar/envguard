@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import net from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -117,4 +117,17 @@ describe("CLI dev-ui port", () => {
       assert.match(result.stderr, /1 and 65535/);
     }
   });
+});
+
+describe("CLI version", () => {
+  const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  for (const flag of ["--version", "-v"]) {
+    it(`prints the package version and skips the scan for ${flag}`, () => {
+      const result = spawnSync(process.execPath, [cliPath, flag], { env: {}, encoding: "utf8", timeout: 5000 });
+      assert.ifError(result.error);
+      assert.equal(result.status, 0);
+      assert.equal(result.stderr, "");
+      assert.equal(result.stdout.trim(), version);
+    });
+  }
 });

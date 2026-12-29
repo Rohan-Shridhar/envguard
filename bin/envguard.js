@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { readFileSync } from "node:fs";
 import { analyzeEnv, startDevServer } from "../src/index.js";
 
 /**
@@ -9,16 +10,24 @@ import { analyzeEnv, startDevServer } from "../src/index.js";
  * - dev-ui: Start a local HTTP server for the dashboard.
  * - dev-ui --port <number>: Choose the dashboard server port.
  * - --help, -h: Print usage.
+ * - --version, -v: Print the package version.
  */
 async function run() {
   const command = process.argv[2];
+
+  if (command === "--version" || command === "-v") {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    console.log(pkg.version);
+    return;
+  }
 
   if (command === "--help" || command === "-h") {
     console.log(`Usage:
   envguard             Scan the current project and report .env discrepancies
   envguard dev-ui      Start the local dashboard (default port: 3000)
   envguard dev-ui --port <number>  Choose the dashboard port (or set PORT)
-  envguard --help, -h  Show this help`);
+  envguard --help, -h  Show this help
+  envguard --version, -v  Show the version`);
     return;
   }
 
